@@ -35,7 +35,7 @@
     <figure class="reel r1" data-reel>
       <span class="tape t1"></span><span class="tape t2"></span>
       <div class="reel-frame">
-        <video src="media/reel-full.mp4" poster="media/reel-full.jpg" playsinline preload="none"></video>
+        <video data-hls="media/hls/master.m3u8" poster="media/reel-full.jpg" playsinline preload="none"></video>
         <button class="sound" type="button" aria-label="Смотреть полный шоурил со звуком">▶</button>
         <button class="fs" type="button" aria-label="Полный шоурил на весь экран" title="На весь экран">⛶</button>
       </div>
@@ -64,6 +64,7 @@
 
 <footer>© <span data-year></span> Никита Миняшев</footer>
 
+<script src="vendor/hls.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
