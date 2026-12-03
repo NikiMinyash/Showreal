@@ -1,0 +1,86 @@
+:root{
+  --paper:#e8e1cf; --ink:#0e0e0e; --red:#ff2a1a; --acid:#d9ff2e;
+  --display:Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
+  --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font:18px/1.5 var(--mono);position:relative}
+/* зерно (светлое, на тёмном фоне) */
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88}
+[hidden]{display:none!important}
+
+/* шапка */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:10px clamp(14px,3vw,36px);background:var(--ink);color:var(--paper);border-bottom:4px solid var(--red)}
+.logo{font:32px var(--display);text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;align-items:center}
+.cmenu{position:relative}
+.cbtn{font:clamp(22px,2.4vw,32px)/1 var(--display);text-transform:uppercase;background:var(--red);color:#fff;border:3px solid var(--paper);padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--acid);transition:transform .15s}
+.cbtn i{font-style:normal;font-size:.8em}
+.cbtn:hover,.cmenu.open .cbtn{background:var(--acid);color:var(--ink);transform:translate(-2px,-2px) rotate(-1deg)}
+.cpop{position:absolute;right:0;top:calc(100% + 14px);min-width:240px;display:flex;flex-direction:column;gap:10px;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:16px;transform:rotate(1deg)}
+.cpop a{font:30px/1 var(--display);text-transform:uppercase;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);padding:10px 16px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.cpop a:hover{background:var(--acid);transform:translate(-2px,-2px)}
+
+/* первый экран: имя плашками и два шоурила рядом */
+.hero{position:relative;padding:96px clamp(14px,3vw,48px) 90px;display:flex;flex-direction:column;align-items:center;gap:44px;min-height:100vh;justify-content:center}
+.hero h1{font-size:clamp(34px,5vw,76px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;align-self:center;position:relative;z-index:3}
+.hero .w{display:inline-block;padding:.02em .1em .06em}
+.hero .a{background:var(--paper);color:var(--ink);transform:rotate(-2deg);box-shadow:5px 5px 0 var(--red)}
+.hero .b{background:var(--acid);color:var(--ink);transform:rotate(1.5deg);border:3px solid var(--paper);box-shadow:-5px 5px 0 #000}
+
+.reels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);width:min(1500px,100%);align-items:start}
+
+/* шоурилы в рамках-полароидах; слегка качаются */
+.reel{position:relative;background:#fff;color:var(--ink);padding:10px 10px 0;box-shadow:10px 12px 0 rgba(255,42,26,.9);transform-origin:50% 60%}
+.reel.r1{animation:sway1 7s ease-in-out infinite}
+.reel.r2{animation:sway2 8s ease-in-out infinite;box-shadow:10px 12px 0 rgba(217,255,46,.9)}
+@keyframes sway1{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(-.4deg) translateY(-6px)}}
+@keyframes sway2{0%,100%{transform:rotate(1.5deg) translateY(-5px)}50%{transform:rotate(.3deg) translateY(2px)}}
+.reel:hover,.reel.sound-on{animation-play-state:paused}
+.reel-frame{position:relative;background:#000}
+.reel video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.reel figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:10px 4px 12px}
+.reel figcaption b{font:24px var(--display);letter-spacing:.04em;font-weight:400}
+.reel figcaption span{font-size:15px}
+.reel figcaption em{flex-basis:100%;font:italic 16px Georgia,"Times New Roman",serif;color:#444}
+.sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;border:4px solid var(--ink);font:34px/1 var(--display);padding:0 0 0 6px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center}
+.sound:hover{background:var(--acid);color:var(--ink);transform:translate(-50%,-50%) scale(1.08)}
+.fs{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border:3px solid var(--ink);background:var(--paper);font:24px/1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;padding:0;color:var(--ink)}
+.fs:hover{background:var(--acid)}
+.reel.sound-on .sound,.reel.sound-on .fs{display:none}
+.tape{position:absolute;width:100px;height:30px;background:rgba(255,236,120,.78);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:4;
+  clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 10%,100% 0,97% 30%,100% 55%,96% 80%,100% 100%,6% 92%,0 100%,3% 60%,0 35%)}
+.reel .t1{top:-15px;left:-28px;transform:rotate(-35deg)}
+.reel .t2{top:-15px;right:-28px;transform:rotate(30deg)}
+
+/* красный блок связи */
+.contact{position:relative;padding:90px clamp(14px,4vw,60px);text-align:center;background:var(--red);color:var(--ink)}
+.contact::before{content:"";position:absolute;top:-30px;left:0;right:0;height:30px;background:var(--red);clip-path:polygon(0 100%,3% 20%,7% 80%,12% 10%,18% 70%,25% 0,31% 60%,40% 15%,47% 85%,55% 5%,63% 75%,70% 20%,78% 90%,86% 10%,93% 70%,100% 0,100% 100%)}
+.contact h2{margin-bottom:50px;font-size:clamp(46px,9vw,150px);line-height:1;display:flex;flex-wrap:wrap;gap:.1em .25em;justify-content:center;align-items:center}
+.contact h2 .hl{display:inline-block;background:var(--ink);color:var(--acid);padding:.02em .14em .06em;transform:rotate(-2deg);box-shadow:0 0 0 6px var(--paper)}
+.links{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.links a{font:clamp(28px,4vw,52px) var(--display);text-transform:uppercase;background:var(--paper);padding:10px 30px;text-decoration:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .15s}
+.links a:nth-child(1){transform:rotate(-2deg)}.links a:nth-child(2){transform:rotate(2deg)}
+.links a:hover{background:var(--acid);transform:rotate(0) scale(1.06)}
+footer{background:var(--ink);color:var(--paper);text-align:center;padding:24px;font-size:14px}
+
+/* телефоны и узкие окна: ролики друг под другом */
+@media(max-width:900px){
+  .reels{grid-template-columns:1fr;gap:44px}
+  .hero{min-height:0;gap:34px}
+}
+@media(max-width:600px){
+  .hero h1{font-size:12vw}
+  .contact h2{font-size:13vw}
+  .sound{width:68px;height:68px;font-size:28px}
+  .reel{padding:8px 8px 0;box-shadow:7px 8px 0 rgba(255,42,26,.9)}
+  .reel.r2{box-shadow:7px 8px 0 rgba(217,255,46,.9)}
+  .reel .tape{width:76px}
+  .reel figcaption b{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.reel{animation:none!important}.reel.r1{transform:rotate(-1deg)}.reel.r2{transform:rotate(1deg)}html{scroll-behavior:auto}}
