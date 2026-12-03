@@ -7,7 +7,7 @@
     var src = v.getAttribute('data-hls');
     if (!src) return;
     if (window.Hls && Hls.isSupported()) {
-      var h = new Hls({ maxBufferLength: 12, startLevel: 1, abrEwmaDefaultEstimate: 4000000 });
+      var h = new Hls({ maxBufferLength: 8, maxMaxBufferLength: 10, maxBufferSize: 8 * 1000 * 1000, startLevel: 1, abrEwmaDefaultEstimate: 4000000 });
       h.loadSource(src); h.attachMedia(v);
     } else {
       v.src = src; // Safari и iPhone играют HLS сами
